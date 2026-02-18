@@ -12,17 +12,15 @@ const server = http.createServer((req, res) => {
         return;
     }
 
-    // --- AQUÍ ESTÁN LOS SERVICIOS QUE PEDISTE ---
-
     // SERVICIO 1: Registrar Compra Completa (POST)
-    // Este servicio hará todo lo que pediste: Cliente, Inventario y Domicilio
+    // Cliente, Inventario y Domicilio
     if (req.url === '/api/procesar-compra' && req.method === 'POST') {
         let body = '';
         req.on('data', chunk => { body += chunk.toString(); });
         req.on('end', () => {
             const data = JSON.parse(body);
 
-            // LOGICA QUE SIMULA EL TRABAJO EN BASE DE DATOS:
+            // SIMULA EL TRABAJO EN BASE DE DATOS:
             console.log("--- PROCESANDO NUEVA ORDEN ---");
             console.log("1. Guardando Cliente:", data.cliente.nombre);
             console.log("2. Descontando del Inventario:", data.articulos.length, "artículos");
